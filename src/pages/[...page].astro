@@ -4,10 +4,7 @@ export const prerender = true;
 export function getStaticPaths() {
   // Returns a fixed set of paths. The catch-all pattern [...page] matches
   // ANY URL (including /_actions/hello), which is what triggers the bug.
-  return [
-    { params: { page: "one" } },
-    { params: { page: "two" } },
-  ];
+  return [{ params: { page: "one" } }, { params: { page: "two" } }];
 }
 
 const { page } = Astro.params;

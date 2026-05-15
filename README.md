@@ -7,6 +7,7 @@ prerendered route. The same action works correctly after a production build and
 preview.
 
 **Observed error in the Vite terminal:**
+
 ```
 [ERROR] [vite] Internal server error: fetch failed
   at async _Miniflare.dispatchFetch (…/miniflare/src/index.ts:2807:20)
@@ -51,7 +52,7 @@ PR [#16562](https://github.com/withastro/astro/pull/16562) (included in
 `vite-plugin-astro-server/plugin.ts`. It uses `matchAllRoutes()` to decide
 whether the Node.js prerender handler should intercept a request.
 
-Because spread / catch-all routes like `[...page].astro` match *any* pathname
+Because spread / catch-all routes like `[...page].astro` match _any_ pathname
 (their pattern covers `/_actions/hello`, `/anything`, etc.), the check
 `matches.some(route => route.prerender)` is `true` for every action request.
 
@@ -63,16 +64,16 @@ which routes the request to `@cloudflare/vite-plugin`, which dispatches it to
 the local workerd/miniflare process via `_Miniflare.dispatchFetch`. That
 dispatch fails with `fetch failed`.
 
-Before 6.3.2 the prerender middleware forwarded *all* requests to the Node.js
+Before 6.3.2 the prerender middleware forwarded _all_ requests to the Node.js
 handler unconditionally — actions were handled there and worked. The fix in
 #16562 changed that unconditional forwarding and unintentionally broke the
 action path.
 
 ### Key files
 
-| File | Role |
-|---|---|
+| File                        | Role                                                                                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/pages/[...page].astro` | Catch-all prerendered route — **this is the trigger**. Without it, `matchAllRoutes` returns empty for action URLs, the prerender middleware skips, and the bug does not occur. |
-| `wrangler.toml` | Required to fully activate the `@cloudflare/vite-plugin` / miniflare in dev mode. |
-| `src/actions/index.ts` | Trivial action — any action reproduces the 500. |
-| `astro.config.mjs` | `prerenderEnvironment: "node"` is required for the separate prerender handler to be registered. |
+| `wrangler.toml`             | Required to fully activate the `@cloudflare/vite-plugin` / miniflare in dev mode.                                                                                              |
+| `src/actions/index.ts`      | Trivial action — any action reproduces the 500.                                                                                                                                |
+| `astro.config.mjs`          | `prerenderEnvironment: "node"` is required for the separate prerender handler to be registered.                                                                                |
