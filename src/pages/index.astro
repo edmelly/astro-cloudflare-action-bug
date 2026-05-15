@@ -1,0 +1,38 @@
+---
+// Nothing needed server-side for this repro
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Astro Cloudflare Action Bug Repro</title>
+  </head>
+  <body>
+    <h1>Astro Cloudflare Action Bug Repro</h1>
+    <p>
+      Click the button to call <code>actions.hello</code>. In dev mode
+      (<code>npm run dev</code>) with the Cloudflare adapter this returns a 500
+      error. Running <code>npm run build && npm run preview</code> works
+      correctly.
+    </p>
+    <button id="btn">Call Action</button>
+    <pre id="result">Result will appear here…</pre>
+
+    <script>
+      import { actions } from "astro:actions";
+
+      document.getElementById("btn")!.addEventListener("click", async () => {
+        const result = document.getElementById("result")!;
+        result.textContent = "Calling action…";
+
+        const { data, error } = await actions.hello({ name: "World" });
+
+        if (error) {
+          result.textContent = `Error (${error.status}): ${error.message}`;
+        } else {
+          result.textContent = JSON.stringify(data, null, 2);
+        }
+      });
+    </script>
+  </body>
+</html>
