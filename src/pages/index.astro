@@ -1,5 +1,7 @@
 ---
+export const prerender = true;
 // Nothing needed server-side for this repro
+const { isPrerendered } = Astro;
 ---
 
 <html lang="en">
@@ -9,11 +11,19 @@
   </head>
   <body>
     <h1>Astro Cloudflare Action Bug Repro</h1>
+    {
+      isPrerendered ? (
+        <p>This page was prerendered at build time.</p>
+      ) : (
+        <p>This page was rendered on the server at request time.</p>
+      )
+    }
     <p>
-      Click the button to call <code>actions.hello</code>. In dev mode
-      (<code>npm run dev</code>) with the Cloudflare adapter this returns a 500
-      error. Running <code>npm run build && npm run preview</code> works
-      correctly.
+      Click the button to call <code>actions.hello</code>. In dev mode (<code
+        >npm run dev</code
+      >) with the Cloudflare adapter this returns a 500 error. Running <code
+        >npm run build && npm run preview</code
+      > works correctly.
     </p>
     <button id="btn">Call Action</button>
     <pre id="result">Result will appear here…</pre>

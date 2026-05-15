@@ -1,0 +1,8 @@
+name = "astro-cloudflare-action-bug"
+main = "@astrojs/cloudflare/entrypoints/server"
+compatibility_date = "2025-05-07"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+binding = "ASSETS"
+directory = "./dist"

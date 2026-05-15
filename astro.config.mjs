@@ -5,6 +5,8 @@ import cloudflare from "@astrojs/cloudflare";
 // Actions return HTTP 500 in dev mode (astro dev) but work correctly
 // after build + preview (astro build && astro preview).
 export default defineConfig({
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    prerenderEnvironment: "node",
+  }),
   output: "server",
 });
